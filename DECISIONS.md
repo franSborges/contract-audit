@@ -27,3 +27,19 @@ Os identificadores de negócio das origens foram preservados para facilitar a ra
 Datas contratuais utilizam o tipo DATE e valores monetários utilizam DECIMAL para preservar a precisão dos cálculos.
 
 As alterações contratuais serão armazenadas separadamente para preservar o histórico de vigência.
+
+
+## 3. Histórico contratual e resolução temporal
+
+Documentos, eventos jurídicos e preços unitários são
+armazenados separadamente para preservar a rastreabilidade
+das alterações contratuais.
+
+A determinação do preço considera a data de execução
+do serviço, respeitando os limites de vigência.
+
+Quando existem vigências sobrepostas, prevalece o preço
+com início de vigência aplicável mais recente. Em caso
+de empate, prevalece a maior versão validada.
+
+A resolução temporal é determinística e independente de IA.

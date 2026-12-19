@@ -26,7 +26,61 @@ model Contract {
   originalEnd    DateTime @db.Date
   initialCeiling Decimal  @db.Decimal(18, 2)
 
-  regional Regional @relation(fields: [regionalCode], references: [code])
+  regional  Regional   @relation(fields: [regionalCode], references: [code])
+  documents Document[]
 
   @@index([regionalCode])
+}
+
+model Document {
+  id            String
+  contractId    String
+  type          String
+  fileName      String
+  uploadedAt    DateTime @db.Date
+  extractedText String   @db.Text
+
+  contract Contract        @relation(fields: [contractId], references: [id])
+  events   ContractEvent[]
+
+  @@id([contractId, id])
+}
+
+enum ContractEventType {
+  ORIGINAL
+  PRICE_CHANGE
+  BUDGET_CHANGE
+  EXTENSION
+  SUSPENSION
+  EARLY_TERMINATION
+}
+
+model ContractEvent {
+  contractId    String
+  version       Int
+  documentId    String
+  type          ContractEventType
+  effectiveFrom DateTime          @db.Date
+  effectiveTo   DateTime?         @db.Date
+
+  document Document        @relation(fields: [contractId, documentId], references: [contractId, id])
+  prices   ContractPrice[]
+
+  @@id([contractId, version])
+  @@index([contractId, effectiveFrom])
+}
+
+model ContractPrice {
+  sourceId   Int
+  contractId String
+  version    Int
+  itemCode   String
+  unitPrice  Decimal   @db.Decimal(18, 2)
+  validFrom  DateTime  @db.Date
+  validTo    DateTime? @db.Date
+
+  event ContractEvent @relation(fields: [contractId, version], references: [contractId, version])
+
+  @@id([contractId, sourceId])
+  @@unique([contractId, itemCode, validFrom, version])
 }
