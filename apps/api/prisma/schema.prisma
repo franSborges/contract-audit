@@ -11,3 +11,22 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Regional {
+  code String @id
+
+  contracts Contract[]
+}
+
+model Contract {
+  id             String   @id
+  categoryCode   String
+  regionalCode   String
+  originalStart  DateTime @db.Date
+  originalEnd    DateTime @db.Date
+  initialCeiling Decimal  @db.Decimal(18, 2)
+
+  regional Regional @relation(fields: [regionalCode], references: [code])
+
+  @@index([regionalCode])
+}

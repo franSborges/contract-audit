@@ -16,3 +16,14 @@ transacional e rastreabilidade das informações contratuais.
 
 O Docker Compose permite reproduzir o ambiente local
 de desenvolvimento e avaliação.
+
+
+## 2. Modelagem Contratual
+
+Cada contrato pertence a uma regional, permitindo restringir o acesso ao dados conforme o contexto do usuário autenticado.
+
+Os identificadores de negócio das origens foram preservados para facilitar a rastreabilidade.
+
+Datas contratuais utilizam o tipo DATE e valores monetários utilizam DECIMAL para preservar a precisão dos cálculos.
+
+As alterações contratuais serão armazenadas separadamente para preservar o histórico de vigência.

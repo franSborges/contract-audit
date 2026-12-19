@@ -32,6 +32,19 @@ técnicas e documentando cada etapa.
 - Organização das variáveis de ambiente.
 - Preparação dos dados de origem.
 
+## 03 - Configuração do backend e modelagem inicial
+
+### Prompt (resumo)
+
+Configurar NestJS e Prisma 7 com PostgresSQL e iniciar a modelagem das entidades responsáveis pelos contratos e pelo isolamento entre regionais.
+
+### Aplicação
+
+- Configuração do Prisma Client.
+- Implementação do PrismaService e PrismaModule.
+- Modelagem de Regional e Contract.
+- Definição do relacionamento e índice por regional.
+
 ### Ajustes manuais
 
 A preencher após revisão e validação local.
