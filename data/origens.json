@@ -1,0 +1,146 @@
+{
+    "tb_contratos_mestre": [
+        {
+            "cd_contrato": "C-100",
+            "cd_categoria": "LIMPEZA",
+            "cd_regional": "NORTE",
+            "dt_inicio_orig": "01/01/2026",
+            "dt_fim_orig": "31/12/2026",
+            "dt_prorrogacao_fim": null,
+            "vl_teto_inicial": "50000.00",
+            "vl_aditivo_1": "0.00",
+            "vl_aditivo_2": "0.00",
+            "vl_saldo_calculado": "50000.00",
+            "ds_obs_juridica": "Reajuste do item LIM-01 em 01/07/2026, sem acréscimo de verba."
+        },
+        {
+            "cd_contrato": "C-200",
+            "cd_categoria": "MANUTENCAO",
+            "cd_regional": "SUL",
+            "dt_inicio_orig": "01/01/2026",
+            "dt_fim_orig": "31/12/2026",
+            "dt_prorrogacao_fim": null,
+            "vl_teto_inicial": "30000.00",
+            "vl_aditivo_1": "0.00",
+            "vl_aditivo_2": "0.00",
+            "vl_saldo_calculado": "30000.00",
+            "ds_obs_juridica": null
+        }
+    ],
+    "tb_itens_lpu_origem": [
+        {
+            "id_seq": 1,
+            "cd_contrato": "C-100",
+            "cd_item_servico": "LIM-01",
+            "vl_unitario": "100.00",
+            "dt_inicio_vigencia": "01/01/2026",
+            "dt_fim_vigencia": null,
+            "nr_aditivo_origem": null
+        },
+        {
+            "id_seq": 2,
+            "cd_contrato": "C-100",
+            "cd_item_servico": "LIM-01",
+            "vl_unitario": "120.00",
+            "dt_inicio_vigencia": "01/07/2026",
+            "dt_fim_vigencia": null,
+            "nr_aditivo_origem": 1
+        },
+        {
+            "id_seq": 3,
+            "cd_contrato": "C-200",
+            "cd_item_servico": "MAN-01",
+            "vl_unitario": "80.00",
+            "dt_inicio_vigencia": "01/01/2026",
+            "dt_fim_vigencia": null,
+            "nr_aditivo_origem": null
+        }
+    ],
+    "tb_medicoes_campo": [
+        {
+            "id_boletim": "B-101",
+            "cd_contrato": "C-100",
+            "cd_item_servico": "LIM-01",
+            "dt_execucao_servico": "30/06/2026",
+            "dt_aprovacao_campo": "02/07/2026",
+            "qtd_medida": 10,
+            "pct_sla_atingido": 100
+        },
+        {
+            "id_boletim": "B-102",
+            "cd_contrato": "C-100",
+            "cd_item_servico": "LIM-01",
+            "dt_execucao_servico": "01/07/2026",
+            "dt_aprovacao_campo": "03/07/2026",
+            "qtd_medida": 2,
+            "pct_sla_atingido": 100
+        },
+        {
+            "id_boletim": "B-201",
+            "cd_contrato": "C-200",
+            "cd_item_servico": "MAN-01",
+            "dt_execucao_servico": "10/08/2026",
+            "dt_aprovacao_campo": "12/08/2026",
+            "qtd_medida": 4,
+            "pct_sla_atingido": 100
+        }
+    ],
+    "tb_faturas_sap": [
+        {
+            "nr_doc_miro": "NF-101",
+            "cd_contrato": "C-100",
+            "id_boletim_ref": "B-101",
+            "tp_movimento": "FATURA",
+            "dt_emissao_nf": "05/07/2026",
+            "qtd_faturada": 10,
+            "vl_unitario_cobrado": "120.00",
+            "vl_total_movimento": "1200.00"
+        },
+        {
+            "nr_doc_miro": "NF-102",
+            "cd_contrato": "C-100",
+            "id_boletim_ref": "B-102",
+            "tp_movimento": "FATURA",
+            "dt_emissao_nf": "05/07/2026",
+            "qtd_faturada": 2,
+            "vl_unitario_cobrado": "120.00",
+            "vl_total_movimento": "240.00"
+        },
+        {
+            "nr_doc_miro": "NF-201",
+            "cd_contrato": "C-200",
+            "id_boletim_ref": "B-201",
+            "tp_movimento": "FATURA",
+            "dt_emissao_nf": "13/08/2026",
+            "qtd_faturada": 4,
+            "vl_unitario_cobrado": "90.00",
+            "vl_total_movimento": "360.00"
+        }
+    ],
+    "tb_anexos_ged": [
+        {
+            "id_anexo": "G-101",
+            "cd_contrato": "C-100",
+            "tp_documento": "CONTRATO",
+            "nm_arquivo": "C-100-original.pdf",
+            "dt_upload": "02/01/2026",
+            "conteudo_extraido_txt": "Cláusula 4.1. A partir de 01/01/2026, o serviço LIM-01 será remunerado a R$ 100,00 por unidade executada."
+        },
+        {
+            "id_anexo": "G-102",
+            "cd_contrato": "C-100",
+            "tp_documento": "ADITIVO",
+            "nm_arquivo": "C-100-aditivo-1.pdf",
+            "dt_upload": "25/06/2026",
+            "conteudo_extraido_txt": "Aditivo 1, cláusula 2. A partir de 01/07/2026, o preço unitário de LIM-01 passa a R$ 120,00, sem alteração do teto contratual."
+        },
+        {
+            "id_anexo": "G-201",
+            "cd_contrato": "C-200",
+            "tp_documento": "CONTRATO",
+            "nm_arquivo": "C-200-original.pdf",
+            "dt_upload": "03/01/2026",
+            "conteudo_extraido_txt": "Cláusula 3.2. A partir de 01/01/2026, o valor do serviço MAN-01 é de R$ 80,00 por unidade executada."
+        }
+    ]
+}

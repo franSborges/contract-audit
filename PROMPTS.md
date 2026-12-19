@@ -1,0 +1,37 @@
+# Uso de Inteligência Artificial
+
+Ferramenta utilizada: ChatGPT
+
+## 01 - Planejamento do desafio
+
+### Prompt (resumo)
+
+Analisar a documentação do desafio técnico, considerando
+a trilha Full Stack Pleno, e organizar a implementação
+em etapas funcionais e testáveis, priorizando os
+entregáveis obrigatórios.
+
+### Aplicação
+
+- Organização das etapas de desenvolvimento.
+- Identificação dos requisitos funcionais.
+- Definição dos cenários de teste.
+- Geração de dados sintéticos para as tabelas de origem.
+
+## 02 - Configuração do ambiente
+
+### Prompt (resumo)
+
+Conduzir a implementação em formato de pair programming,
+priorizando soluções simples, explicando as decisões
+técnicas e documentando cada etapa.
+
+### Aplicação
+
+- Configuração do PostgreSQL com Docker Compose.
+- Organização das variáveis de ambiente.
+- Preparação dos dados de origem.
+
+### Ajustes manuais
+
+A preencher após revisão e validação local.
