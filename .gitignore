@@ -32,3 +32,11 @@ coverage/
 .env.*
 !.env.example
 
+# AI Agent Skills Prisma
+apps/api/.agents/skills/
+apps/api/.claude/skills/
+apps/api/.windsurf/skills/
+apps/api/skills-lock.json
+
+# Prisma generated client
+apps/api/src/generated/prisma/
