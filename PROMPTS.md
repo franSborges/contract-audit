@@ -56,6 +56,22 @@ a competência da execução dos serviços.
 - Implementação da função resolvePrice.
 - Criação de testes unitários baseados nos dados sintéticos.
 
+
+## 05 - Cálculo de divergências financeiras
+
+### Prompt (resumo)
+
+Modelar medições e movimentações financeiras e implementar
+o cálculo determinístico de divergências, considerando
+preços históricos, estornos e faturas sem boletim.
+
+### Aplicação
+
+- Modelagem de Measurement e InvoiceMovement.
+- Implementação da função calculateAudit.
+- Reutilização da resolução temporal de preços.
+- Testes unitários das regras financeiras.
+
 ### Ajustes manuais
 
 A preencher após revisão e validação local.

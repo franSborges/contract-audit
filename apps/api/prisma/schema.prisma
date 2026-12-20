@@ -6,6 +6,8 @@
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
 }
 
 datasource db {
@@ -18,6 +20,20 @@ model Regional {
   contracts Contract[]
 }
 
+enum ContractEventType {
+  ORIGINAL
+  PRICE_CHANGE
+  BUDGET_CHANGE
+  EXTENSION
+  SUSPENSION
+  EARLY_TERMINATION
+}
+
+enum MovementType {
+  FATURA
+  ESTORNO
+}
+
 model Contract {
   id             String   @id
   categoryCode   String
@@ -26,8 +42,10 @@ model Contract {
   originalEnd    DateTime @db.Date
   initialCeiling Decimal  @db.Decimal(18, 2)
 
-  regional  Regional   @relation(fields: [regionalCode], references: [code])
-  documents Document[]
+  regional     Regional          @relation(fields: [regionalCode], references: [code])
+  documents    Document[]
+  measurements Measurement[]
+  movements    InvoiceMovement[]
 
   @@index([regionalCode])
 }
@@ -44,15 +62,6 @@ model Document {
   events   ContractEvent[]
 
   @@id([contractId, id])
-}
-
-enum ContractEventType {
-  ORIGINAL
-  PRICE_CHANGE
-  BUDGET_CHANGE
-  EXTENSION
-  SUSPENSION
-  EARLY_TERMINATION
 }
 
 model ContractEvent {
@@ -83,4 +92,38 @@ model ContractPrice {
 
   @@id([contractId, sourceId])
   @@unique([contractId, itemCode, validFrom, version])
+}
+
+model Measurement {
+  id         String
+  contractId String
+  itemCode   String
+  executedAt DateTime  @db.Date
+  approvedAt DateTime? @db.Date
+  quantity   Decimal   @db.Decimal(18, 4)
+  slaPercent Decimal   @db.Decimal(5, 2)
+
+  contract  Contract          @relation(fields: [contractId], references: [id])
+  movements InvoiceMovement[]
+
+  @@id([contractId, id])
+  @@index([contractId, executedAt])
+}
+
+model InvoiceMovement {
+  id              String       @id @default(cuid())
+  miroNumber      String
+  contractId      String
+  measurementId   String?
+  type            MovementType
+  issuedAt        DateTime     @db.Date
+  billedQuantity  Decimal      @db.Decimal(18, 4)
+  billedUnitPrice Decimal      @db.Decimal(18, 2)
+  amount          Decimal      @db.Decimal(18, 2)
+
+  contract    Contract     @relation(fields: [contractId], references: [id])
+  measurement Measurement? @relation(fields: [contractId, measurementId], references: [contractId, id], onDelete: Restrict)
+
+  @@index([contractId, measurementId])
+  @@index([miroNumber])
 }
