@@ -1,8 +1,4 @@
-import {
-  IsByteLength,
-  IsNotEmpty,
-  IsString,
-} from 'class-validator';
+import { IsByteLength, IsNotEmpty, IsString } from 'class-validator';
 
 export class LoginDto {
   @IsString()

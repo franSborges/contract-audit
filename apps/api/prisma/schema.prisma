@@ -111,6 +111,7 @@ model Measurement {
 
   contract  Contract          @relation(fields: [contractId], references: [id])
   movements InvoiceMovement[]
+  decision  AuditDecision?
 
   @@id([contractId, id])
   @@index([contractId, executedAt])
@@ -141,5 +142,33 @@ model User {
   role         UserRole
   regionalCode String
 
-  regional Regional @relation(fields: [regionalCode], references: [code])
+  regional  Regional        @relation(fields: [regionalCode], references: [code])
+  decisions AuditDecision[]
+}
+
+enum DecisionAction {
+  CONFIRM
+  REJECT
+}
+
+model AuditDecision {
+  contractId      String
+  measurementId   String
+  regionalCode    String
+  action          DecisionAction
+  reasonCode      String?
+  comment         String?
+  decidedBy       String
+  decidedAt       DateTime       @default(now()) @db.Timestamptz(3)
+  version         Int
+  sourceId        String
+  expectedCents   Decimal        @db.Decimal(20, 0)
+  billedCents     Decimal        @db.Decimal(20, 0)
+  differenceCents Decimal        @db.Decimal(20, 0)
+
+  measurement Measurement @relation(fields: [contractId, measurementId], references: [contractId, id], onDelete: Restrict)
+  author      User        @relation(fields: [decidedBy], references: [id], onDelete: Restrict)
+
+  @@id([contractId, measurementId])
+  @@index([regionalCode])
 }

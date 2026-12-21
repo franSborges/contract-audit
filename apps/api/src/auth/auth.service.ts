@@ -1,35 +1,30 @@
-import {
-    Injectable,
-    UnauthorizedException,
-} from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { compare } from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class AuthService {
-    constructor(
-        private readonly prisma: PrismaService,
-        private readonly jwt: JwtService,
-    ) { }
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly jwt: JwtService,
+  ) {}
 
-    async login(username: string, password: string) {
-        const user = await this.prisma.user.findUnique({
-            where: { username },
-        });
+  async login(username: string, password: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { username },
+    });
 
-        if (!user || !(await compare(password, user.passwordHash))) {
-            throw new UnauthorizedException(
-                'Usuário ou senha inválidos',
-            );
-        }
-
-        const accessToken = await this.jwt.signAsync({
-            sub: user.id,
-            role: user.role,
-            regionalCode: user.regionalCode,
-        });
-
-        return { accessToken };
+    if (!user || !(await compare(password, user.passwordHash))) {
+      throw new UnauthorizedException('Usuário ou senha inválidos');
     }
+
+    const accessToken = await this.jwt.signAsync({
+      sub: user.id,
+      role: user.role,
+      regionalCode: user.regionalCode,
+    });
+
+    return { accessToken };
+  }
 }

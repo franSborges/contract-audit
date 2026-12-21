@@ -42,11 +42,7 @@ describe('calculateAudit', () => {
   };
 
   it('deve identificar cobrança indevida de R$ 200', () => {
-    const result = calculateAudit(
-      measurement,
-      prices,
-      [invoice],
-    );
+    const result = calculateAudit(measurement, prices, [invoice]);
 
     expect(result).toEqual({
       version: 1,
@@ -64,11 +60,7 @@ describe('calculateAudit', () => {
       amount: new Decimal(200),
     };
 
-    const result = calculateAudit(
-      measurement,
-      prices,
-      [invoice, reversal],
-    );
+    const result = calculateAudit(measurement, prices, [invoice, reversal]);
 
     expect(result?.billedCents).toBe(100000);
     expect(result?.differenceCents).toBe(0);
@@ -84,11 +76,7 @@ describe('calculateAudit', () => {
   });
 
   it('deve retornar null quando não houver preço vigente', () => {
-    const result = calculateAudit(
-      measurement,
-      [],
-      [invoice],
-    );
+    const result = calculateAudit(measurement, [], [invoice]);
 
     expect(result).toBeNull();
   });

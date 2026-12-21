@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 
 const seed = JSON.parse(readFileSync(new URL('origens.json', import.meta.url), 'utf8'))
 const mode = process.argv[2] ?? 'dados'
-const port = process.env.PORTA_BFF ?? '3001'
+const port = process.env.PORTA_BFF ?? process.env.PORT ?? '3001'
 assert.match(port, /^\d{1,5}$/)
 const base = 'http://127.0.0.1:' + port
 const ok = label => console.log('✓ ' + label)
@@ -54,7 +54,7 @@ async function request(path, token, body, status = 200, stream = false) {
 }
 
 async function login(username) {
-    const { accessToken } = await request('/auth/login', null, { username, password: process.env.SENHA_DEMO || 'local-demo-123' })
+    const { accessToken } = await request('/auth/login', null, { username, password: process.env.PASSWORD_DEMO ?? process.env.SENHA_DEMO })
     assert.ok(typeof accessToken === 'string' && accessToken.length, 'Login sem accessToken')
     return accessToken
 }

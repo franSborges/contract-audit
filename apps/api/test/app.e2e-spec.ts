@@ -1,29 +1,60 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import type { INestApplication } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module';
+import type { App } from 'supertest/types';
+import { PrismaService } from '../src/prisma/prisma.service';
+import { AppModule } from '../src/app.module';
 
-describe('AppController (e2e)', () => {
+describe('Rotas do AppModule', () => {
   let app: INestApplication<App>;
+  const findMany = jest.fn();
+  const create = jest.fn();
+  const transaction = jest.fn();
 
-  beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
+  beforeAll(async () => {
+    const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
-
-    app = moduleFixture.createNestApplication();
+    })
+      .overrideProvider(PrismaService)
+      .useValue({
+        contract: { findMany },
+        auditDecision: { create },
+        $transaction: transaction,
+      })
+      .compile();
+    app = moduleRef.createNestApplication();
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  afterEach(() => {
+    expect(transaction).not.toHaveBeenCalled();
+    expect(findMany).not.toHaveBeenCalled();
+    expect(create).not.toHaveBeenCalled();
   });
 
-  afterEach(async () => {
-    await app.close();
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  it('deixa o status público', () =>
+    request(app.getHttpServer())
+      .get('/')
+      .expect(200, { service: 'contract-audit', status: 'ok' }));
+
+  it('exige o token para consultar a fila', () =>
+    request(app.getHttpServer()).get('/exceptions').expect(401));
+
+  it('bloqueia o leitor antes de tentar gravar uma decisão', async () => {
+    const token = await app.get(JwtService).signAsync({
+      sub: 'leitor-teste',
+      regionalCode: 'NORTE',
+      role: 'READER',
+    });
+    await request(app.getHttpServer())
+      .post('/exceptions/B-101/decisions')
+      .set('Authorization', 'Bearer ' + token)
+      .send({ action: 'CONFIRM' })
+      .expect(403);
   });
 });

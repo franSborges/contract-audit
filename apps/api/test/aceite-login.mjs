@@ -7,7 +7,7 @@ const password = process.env.PASSWORD_DEMO;
 const secret = process.env.JWT_SECRET;
 
 assert.match(port, /^\d{1,5}$/, 'Defina uma porta local válida');
-assert.ok(password, 'Defina SENHA_DEMO no .env da API');
+assert.ok(password, 'Defina PASSWORD_DEMO no .env da API');
 assert.ok(secret, 'Defina JWT_SECRET no .env da API');
 
 const jwt = new JwtService({

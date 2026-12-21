@@ -6,7 +6,6 @@ import { randomBytes } from 'node:crypto';
 import { accessGuards, Public, Roles } from './access.guards';
 import type { AuthRequest } from './access.guards';
 
-
 @Controller()
 class TestController {
   @Public()

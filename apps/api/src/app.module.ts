@@ -6,7 +6,9 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthController } from './auth/auth.controller';
 import { AuthService } from './auth/auth.service';
-import { PrismaService } from './prisma/prisma.service';
+import { accessGuards } from './auth/access.guards';
+import { ExceptionsController } from './exceptions/exceptions.controller';
+import { ExceptionsService } from './exceptions/exceptions.service';
 
 import { PrismaModule } from './prisma/prisma.module';
 
@@ -28,10 +30,9 @@ if (!secret || secret.trim().length < 32) {
         algorithms: ['HS256'],
       },
     }),
-    PrismaModule
+    PrismaModule,
   ],
-  controllers: [AppController, AuthController],
-  providers: [AppService, PrismaService, AuthService],
+  controllers: [AppController, AuthController, ExceptionsController],
+  providers: [AppService, AuthService, ExceptionsService, ...accessGuards],
 })
-
 export class AppModule {}
