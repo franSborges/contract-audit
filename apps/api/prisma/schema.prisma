@@ -4,20 +4,14 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
   moduleFormat        = "cjs"
   importFileExtension = ""
 }
 
 datasource db {
   provider = "postgresql"
-}
-
-model Regional {
-  code String @id
-
-  contracts Contract[]
 }
 
 enum ContractEventType {
@@ -32,6 +26,11 @@ enum ContractEventType {
 enum MovementType {
   FATURA
   ESTORNO
+}
+
+enum UserRole {
+  AUDITOR
+  READER
 }
 
 model Contract {
@@ -62,6 +61,13 @@ model Document {
   events   ContractEvent[]
 
   @@id([contractId, id])
+}
+
+model Regional {
+  code String @id
+
+  contracts Contract[]
+  users     User[]
 }
 
 model ContractEvent {
@@ -126,4 +132,14 @@ model InvoiceMovement {
 
   @@index([contractId, measurementId])
   @@index([miroNumber])
+}
+
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  role         UserRole
+  regionalCode String
+
+  regional Regional @relation(fields: [regionalCode], references: [code])
 }

@@ -58,6 +58,7 @@ async function login(username) {
     assert.ok(typeof accessToken === 'string' && accessToken.length, 'Login sem accessToken')
     return accessToken
 }
+
 const detail = id => '/exceptions/' + encodeURIComponent(id)
 const timeline = (c, m) => '/contracts/' + c + '/timeline?measurementId=' + m
 const ask = '/contracts/C-100/ask'

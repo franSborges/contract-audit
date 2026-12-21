@@ -72,6 +72,21 @@ preços históricos, estornos e faturas sem boletim.
 - Reutilização da resolução temporal de preços.
 - Testes unitários das regras financeiras.
 
+
+## 06 - Ingestão e persistência dos dados
+
+### Prompt (resumo)
+
+Importar os dados das cinco origens para o PostgreSQL e validar
+os cálculos sem duplicar registros ao executar a seed novamente.
+
+### Aplicação
+
+- Mapeamento dos dados de `data/origens.json` para os modelos do Prisma.
+- Importação em uma transação com `createMany` e `skipDuplicates`.
+- Correção do escopo das variáveis da seed e instalação do `tsx`.
+- Conferência das diferenças dos três boletins após duas execuções.
+
 ### Ajustes manuais
 
 A preencher após revisão e validação local.
