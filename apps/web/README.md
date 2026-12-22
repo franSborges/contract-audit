@@ -2,6 +2,13 @@
 
 Cockpit de auditoria da Trilha B em Next.js App Router, React e TypeScript. A fila mostra os alertas da regional. Ao abrir um boletim, o auditor confere a competência, compara o cálculo com a cláusula e registra uma decisão. O leitor consulta o mesmo material sem decidir.
 
+![Tela 1](public/Captura%20de%20tela%202026-12-21%20205801.png)
+
+![Tela 2](public/Captura%20de%20tela%202026-12-21%20210144.png)
+
+![Tela 3](public/Captura%20de%20tela%202026-12-21%20210220.png)
+
+
 ## Integração com a API
 
 Use as [instruções da raiz](../../README.md) para iniciar a API, o PostgreSQL e o cockpit integrado. Os passos a seguir servem para testar o frontend isoladamente.
